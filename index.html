@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ralph Lawal — Product Designer & Developer, Dublin</title>
+<meta name="description" content="Dublin-based Product Designer & Developer. I design interfaces people love and build products that actually ship.">
+<meta property="og:title" content="Ralph Lawal — Product Designer & Developer, Dublin">
+<meta property="og:description" content="Irish-born Product Designer & Developer. Scáth, Kíra, Examora. Open to opportunities in Dublin & remote.">
+<meta property="og:image" content="https://res.cloudinary.com/dco9drzzp/image/upload/v1774771800/file_0000000028cc7243803ffe0af24d50f7_f7mfi8.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ralph Lawal — Product Designer & Developer">
+<meta name="twitter:image" content="https://res.cloudinary.com/dco9drzzp/image/upload/v1774771800/file_0000000028cc7243803ffe0af24d50f7_f7mfi8.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{
+  --bg:#F6F3EE;--bg2:#EFEBE4;--white:#FFFFFF;
+  --ink:#111010;--ink2:#3A3530;--muted:#8A817A;
+  --border:#E3DDD5;--border2:#C8C0B5;
+  --blue:#1A44C2;--blue-lt:#EEF2FD;--blue-mid:rgba(26,68,194,.1);
+  --green:#16A34A;--green-lt:#DCFCE7;
+  --r:12px;--r2:20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+img{display:block;max-width:100%;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;transition:all .3s;border-bottom:1px solid transparent;}
+.nav.scrolled{padding:13px 56px;background:rgba(246,243,238,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--border);}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;letter-spacing:-.5px;display:flex;align-items:center;gap:5px;}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block;margin-bottom:1px;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.nav-cta{padding:9px 22px;border-radius:60px;background:var(--ink);color:#fff;font-size:.76rem;font-weight:600;transition:all .2s;}
+.nav-cta:hover{background:var(--blue);transform:translateY(-1px);}
+.mob-tog{display:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:var(--white);align-items:center;justify-content:center;font-size:.88rem;color:var(--ink2);}
+.mob-nav{display:none;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:290;padding:90px 28px 36px;}
+.mob-nav.open{display:flex;}
+.mob-nav a{padding:17px 0;font-size:1.1rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2);}
+.mob-nav a:last-child{border:none;}
+
+/* HERO */
+.hero{min-height:100svh;padding:0 56px;display:grid;grid-template-columns:1fr 400px;align-items:center;gap:56px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(26,68,194,.07),transparent 68%);pointer-events:none;}
+.hero-left{padding-top:72px;}
+.avail-pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-lt);color:var(--green);font-size:.71rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:60px;border:1px solid rgba(22,163,74,.18);margin-bottom:26px;}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pls 2s infinite;}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5);}70%{box-shadow:0 0 0 8px rgba(22,163,74,0);}100%{box-shadow:0 0 0 0 rgba(22,163,74,0);}}
+.hero-h{font-family:'Fraunces',serif;font-size:clamp(3.2rem,6vw,6.2rem);font-weight:400;line-height:.9;letter-spacing:-2.5px;margin-bottom:8px;}
+.hero-h .w{display:inline-block;opacity:0;transform:translateY(80px);animation:wu .88s cubic-bezier(.16,1,.3,1) forwards;}
+.w1{animation-delay:.14s;}.w2{animation-delay:.27s;font-style:italic;color:var(--blue);}
+.hero-sub-name{font-family:'Fraunces',serif;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;color:var(--muted);letter-spacing:-1px;margin-bottom:0;display:block;opacity:0;transform:translateY(60px);animation:wu .88s cubic-bezier(.16,1,.3,1) .4s forwards;}
+@keyframes wu{to{opacity:1;transform:translateY(0);}}
+.hero-role{font-size:1.02rem;color:var(--ink2);margin:18px 0 14px;opacity:0;animation:fi .7s forwards .6s;}
+.hero-desc{font-size:.94rem;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:34px;opacity:0;animation:fi .7s forwards .75s;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fi .7s forwards .9s;}
+@keyframes fi{to{opacity:1;}}
+
+/* BUTTONS */
+.btn{padding:12px 26px;border-radius:60px;font-size:.86rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+.btn-dk{background:var(--ink);color:#fff;}.btn-dk:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 8px 22px rgba(26,68,194,.25);}
+.btn-ol{border:1.5px solid var(--border2);color:var(--ink2);}.btn-ol:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-2px);}
+.btn-wh{background:#fff;color:var(--ink);}.btn-wh:hover{background:var(--blue-lt);transform:translateY(-2px);}
+.btn-gw{border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);}.btn-gw:hover{border-color:#fff;color:#fff;transform:translateY(-2px);}
+
+/* PHOTO */
+.photo-col{padding-top:72px;display:flex;flex-direction:column;align-items:center;gap:13px;}
+.photo-frame{position:relative;width:100%;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);aspect-ratio:3/4;box-shadow:0 24px 60px rgba(0,0,0,.1),0 4px 14px rgba(0,0,0,.06);}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.photo-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.pf-init{font-family:'Fraunces',serif;font-size:5rem;font-weight:300;color:var(--border2);letter-spacing:-3px;}
+.pf-hint{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.6;}
+.ph-badge{position:absolute;padding:8px 13px;border-radius:11px;background:var(--white);border:1px solid var(--border);box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:.71rem;font-weight:600;display:flex;align-items:center;gap:7px;}
+.ph-tl{top:18px;left:18px;}.ph-br{bottom:18px;right:18px;}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.h-tag{font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:5px 11px;border-radius:60px;border:1px solid var(--border2);color:var(--muted);background:var(--white);}
+
+/* STRIP */
+.strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:15px 0;background:var(--white);}
+.strip-track{display:flex;width:max-content;animation:mq 30s linear infinite;}
+.strip:hover .strip-track{animation-play-state:paused;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.s-item{display:flex;align-items:center;gap:8px;padding:0 26px;font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;border-right:1px solid var(--border);white-space:nowrap;}
+
+/* SECTIONS */
+.sect{padding:92px 56px;}
+.sect-border{border-top:1px solid var(--border);}
+.sect-lbl{font-size:.67rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.18em;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.sect-lbl::before{content:'';width:26px;height:1.5px;background:var(--blue);}
+.sect-h{font-family:'Fraunces',serif;font-size:clamp(2.1rem,4.5vw,3.6rem);font-weight:400;line-height:1.04;letter-spacing:-1.5px;margin-bottom:52px;}
+.sect-h em{font-style:italic;color:var(--blue);}
+
+/* DO GRID */
+.do-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;background:var(--border);margin-bottom:72px;}
+.do-card{background:var(--white);padding:36px 32px;transition:background .25s;}
+.do-card:hover{background:var(--bg);}
+.do-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:300;color:var(--border2);letter-spacing:-1px;margin-bottom:16px;}
+.do-t{font-size:1.05rem;font-weight:700;margin-bottom:9px;}
+.do-d{font-size:.86rem;color:var(--muted);line-height:1.75;}
+.do-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px;}
+.d-tag{font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;background:var(--white);margin-bottom:72px;}
+.st-cell{padding:34px 20px;text-align:center;border-right:1px solid var(--border);}
+.st-cell:last-child{border-right:none;}
+.st-n{font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--ink);line-height:1;letter-spacing:-1.5px;margin-bottom:6px;}
+.st-n sup{font-size:1.1rem;}
+.st-l{font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;}
+
+/* PROJECTS — FEATURED */
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.pc{display:block;position:relative;background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .3s;}
+.pc:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.09);}
+.pc-lg{min-height:360px;}.pc-md{min-height:290px;}
+.pc-in{padding:36px;}
+.pc-badge{display:inline-flex;align-items:center;gap:6px;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;border-radius:60px;margin-bottom:20px;}
+.b-bl{background:var(--blue-lt);color:var(--blue);}
+.b-dk{background:var(--ink);color:#fff;}
+.b-gr{background:var(--green-lt);color:var(--green);}
+.b-am{background:#FEF3C7;color:#92400E;}
+.pc-ico{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;border:1px solid var(--border);background:var(--bg);}
+.pc-title{font-family:'Fraunces',serif;font-size:clamp(1.45rem,2.3vw,2rem);font-weight:500;line-height:1.1;letter-spacing:-.5px;margin-bottom:9px;}
+.pc-desc{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:18px;max-width:400px;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;}
+.c-tag{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+.pc-link{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:var(--blue);transition:gap .2s;}
+.pc-link:hover{gap:12px;}
+.pc-arr{position:absolute;top:22px;right:22px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--muted);transition:all .25s;}
+.pc:hover .pc-arr{background:var(--ink);border-color:var(--ink);color:#fff;}
+.pc-glow{position:absolute;bottom:0;right:0;width:200px;height:200px;pointer-events:none;}
+
+/* SM GRID */
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.f-btn{padding:6px 17px;border-radius:60px;border:1.5px solid var(--border);background:var(--white);color:var(--muted);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;transition:all .2s;}
+.f-btn:hover{border-color:var(--ink2);color:var(--ink);}
+.f-btn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.sm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.sc{display:block;position:relative;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:all .25s;overflow:hidden;}
+.sc:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07);}
+.sc-ico{width:37px;height:37px;border-radius:9px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--ink2);margin-bottom:12px;}
+.sc-ext{position:absolute;top:13px;right:13px;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.58rem;color:var(--muted);transition:all .2s;}
+.sc:hover .sc-ext{background:var(--ink);border-color:var(--ink);color:#fff;}
+.sc h4{font-size:.88rem;font-weight:700;margin-bottom:5px;color:var(--ink);}
+.sc p{font-size:.77rem;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:5fr 4fr;gap:76px;align-items:start;}
+.ab-p{font-size:.97rem;color:var(--ink2);line-height:1.85;margin-bottom:19px;}
+.ab-p strong{color:var(--ink);font-weight:600;}
+.about-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;}
+.sk-block{margin-bottom:32px;}
+.sk-title{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.sk-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.sk-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.sk{font-size:.77rem;font-weight:500;padding:6px 13px;border-radius:8px;background:var(--white);border:1px solid var(--border);color:var(--ink2);display:flex;align-items:center;gap:6px;transition:all .2s;}
+.sk:hover{border-color:var(--blue);color:var(--blue);}
+.exp-row{padding:17px 0;border-bottom:1px solid var(--border);}
+.exp-row:first-child{border-top:1px solid var(--border);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:3px;}
+.exp-role{font-size:.88rem;font-weight:700;}
+.exp-yr{font-size:.7rem;font-weight:600;color:var(--blue);white-space:nowrap;margin-top:3px;}
+.exp-co{font-size:.77rem;font-weight:500;color:var(--muted);margin-bottom:4px;}
+.exp-bl{font-size:.77rem;color:var(--muted);line-height:1.65;}
+.certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;}
+.cert{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:5px 11px;border-radius:5px;background:var(--blue-lt);color:var(--blue);border:1px solid rgba(26,68,194,.15);}
+
+/* CTA */
+.cta-wrap{background:var(--ink);border-radius:26px;padding:76px 56px;text-align:center;position:relative;overflow:hidden;margin:0 56px;}
+.cta-wrap::before{content:'';position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(26,68,194,.22),transparent 60%);pointer-events:none;}
+.cta-lbl{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.35);margin-bottom:13px;}
+.cta-h{font-family:'Fraunces',serif;font-size:clamp(2.5rem,5.5vw,5rem);font-weight:400;line-height:.93;letter-spacing:-2px;color:#fff;margin-bottom:18px;}
+.cta-h em{font-style:italic;color:rgba(255,255,255,.45);}
+.cta-sub{font-size:.93rem;color:rgba(255,255,255,.5);line-height:1.75;max-width:360px;margin:0 auto 38px;}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;}
+.socials{display:flex;justify-content:center;gap:11px;}
+.soc{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:.88rem;color:rgba(255,255,255,.45);transition:all .25s;}
+.soc:hover{border-color:rgba(255,255,255,.35);color:#fff;transform:translateY(-3px);}
+
+/* FOOTER */
+footer{padding:22px 56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border);margin-top:46px;}
+.f-copy{font-size:.71rem;color:var(--muted);}
+.f-copy strong{color:var(--ink2);}
+.f-fun{font-size:.7rem;color:var(--muted);font-weight:500;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(17,16,16,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center;}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--white);border:1px solid var(--border);border-radius:22px 22px 0 0;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:48px;transform:translateY(100%);transition:transform .42s cubic-bezier(.16,1,.3,1);}
+.modal-bg.open .modal-box{transform:translateY(0);}
+.modal-close{position:sticky;top:0;float:right;margin-bottom:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.78rem;cursor:pointer;transition:all .2s;}
+.modal-close:hover{border-color:var(--ink);color:var(--ink);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease;}
+.rv.vis{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.42s;}
+
+/* ── TABLET ≤1100 ── */
+@media(max-width:1100px){
+  .nav,.nav.scrolled{padding:16px 30px;}
+  .hero{padding:0 30px;grid-template-columns:1fr 360px;gap:40px;}
+  .sect{padding:76px 30px;}
+  .do-grid{grid-template-columns:1fr 1fr;}
+  .do-grid .do-card:nth-child(3){grid-column:span 2;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .st-cell:nth-child(2){border-right:none;}
+  .st-cell:nth-child(3){border-top:1px solid var(--border);}
+  .st-cell:nth-child(4){border-top:1px solid var(--border);border-right:none;}
+  .about-grid{grid-template-columns:1fr;gap:44px;}
+  .sm-grid{grid-template-columns:1fr 1fr;}
+  .cta-wrap{margin:0 30px;padding:56px 36px;}
+  footer{padding:18px 30px;}
+}
+
+/* ── MOBILE ≤768 ── */
+@media(max-width:768px){
+  .nav,.nav.scrolled{padding:13px 18px;}
+  .nav-links,.nav-cta{display:none;}
+  .mob-tog{display:flex;}
+  .hero{grid-template-columns:1fr;padding:76px 18px 46px;min-height:auto;gap:28px;}
+  .hero::after{display:none;}
+  .hero-left{padding-top:0;order:2;}
+  .photo-col{order:1;padding-top:0;}
+  .photo-frame{aspect-ratio:4/3;border-radius:16px;}
+  .ph-badge{display:none;}
+  .hero-h{font-size:clamp(2.8rem,11vw,3.8rem);letter-spacing:-1.5px;}
+  .hero-sub-name{font-size:clamp(1.4rem,6vw,2rem);}
+  .hero-role{font-size:.92rem;}
+  .hero-desc{font-size:.86rem;}
+  .hero-btns .btn{flex:1;justify-content:center;}
+  .sect{padding:54px 18px;}
+  .sect-h{margin-bottom:32px;}
+  .do-grid{grid-template-columns:1fr;}
+  .do-grid .do-card:nth-child(3){grid-column:auto;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .st-cell:nth-child(2){border-right:none;}
+  .st-cell:nth-child(3){border-top:1px solid var(--border);}
+  .st-cell:nth-child(4){border-top:1px solid var(--border);border-right:none;}
+  .st-cell{padding:24px 12px;}
+  .feat-row{grid-template-columns:1fr;gap:10px;}
+  .pc-lg,.pc-md{min-height:auto;}
+  .pc-in{padding:24px;}
+  .pc-title{font-size:1.35rem;}
+  .sm-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .sc{padding:16px;}
+  .about-grid{gap:34px;}
+  .about-btns{flex-direction:column;}
+  .about-btns .btn{justify-content:center;}
+  .cta-wrap{margin:0 18px;padding:48px 22px;border-radius:18px;}
+  .cta-h{letter-spacing:-1.5px;}
+  .cta-btns .btn{flex:1;justify-content:center;}
+  footer{padding:15px 18px;flex-direction:column;align-items:flex-start;gap:5px;}
+  .f-fun{display:none;}
+  .modal-box{padding:26px 16px;}
+}
+
+/* ── SMALL ≤440 ── */
+@media(max-width:440px){
+  .sm-grid{grid-template-columns:1fr;}
+  .hero-h{font-size:clamp(2.4rem,14vw,3.2rem);}
+  .hero-sub-name{font-size:clamp(1.2rem,7vw,1.6rem);}
+  .do-grid .do-card:nth-child(3){grid-column:auto;}
+  .cta-h{font-size:clamp(2rem,9vw,2.8rem);}
+}
+/* SCROLL TO TOP */
+.top-btn{position:fixed;bottom:28px;right:28px;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:.85rem;box-shadow:0 4px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .3s;cursor:pointer;}
+.top-btn.show{opacity:1;transform:translateY(0);pointer-events:all;}
+.top-btn:hover{background:var(--blue);transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navEl">
+  <div class="nav-logo">Ralph<span class="logo-dot"></span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://linkedin.com/in/ralph-lawal" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;">LinkedIn</a>
+  </div>
+  <div class="nav-r">
+    <a href="mailto:ralphlawal2003@gmail.com" class="nav-cta">Get in touch</a>
+    <button class="mob-tog" id="mobTog" onclick="toggleNav()"><i class="fas fa-bars" id="togI"></i></button>
+  </div>
+</nav>
+
+<nav class="mob-nav" id="mobNav">
+  <a href="#work" onclick="closeNav()">Work</a>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+  <a href="mailto:ralphlawal2003@gmail.com" onclick="closeNav()">Email me</a>
+  <a href="https://linkedin.com/in/ralph-lawal" target="_blank" rel="noopener noreferrer" onclick="closeNav()">LinkedIn</a>
+  <a href="https://wa.me/2348114691172" target="_blank" onclick="closeNav()">WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="avail-pill">
+      <span class="avail-dot"></span>
+      Open to opportunities &nbsp;·&nbsp; Dublin &amp; Remote
+    </div>
+    <h1 class="hero-h">
+      <span class="w w1">Ralph</span>
+      <span class="w w2">Lawal.</span>
+    </h1>
+    <span class="hero-sub-name">Product Designer &amp; Developer</span>
+    <p class="hero-role">Based in Dublin, Ireland &nbsp;·&nbsp; Irish–Nigerian</p>
+    <p class="hero-desc">I design interfaces people love and build products that actually ship. 3 years across product design, frontend development, and creative technology — working with teams and brands across Ireland and West Africa.</p>
+    <div class="hero-btns">
+      <a href="mailto:ralphlawal2003@gmail.com" class="btn btn-dk">Say hello <i class="fas fa-arrow-right"></i></a>
+      <a href="https://drive.google.com/file/d/1mpIE8uQjirhidMBltNazEZpkF7An8Kvc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-ol" id="cvBtn" onclick="doConfetti()"><i class="fas fa-download"></i> Download CV</a>
+    </div>
+  </div>
+  <div class="photo-col">
+    <div class="photo-frame">
+      <img src="https://res.cloudinary.com/dco9drzzp/image/upload/v1774771800/file_0000000028cc7243803ffe0af24d50f7_f7mfi8.png" alt="Ralph Babatunde Lawal"
+        onerror="this.style.display='none';document.getElementById('pFb').style.display='flex'">
+      <div class="photo-fallback" id="pFb" style="display:none">
+        <div class="pf-init">RL</div>
+        <div class="pf-hint">Ralph Babatunde Lawal</div>
+      </div>
+      <div class="ph-badge ph-tl">📍 Dublin, Ireland</div>
+      <div class="ph-badge ph-br">✦ Available 2026</div>
+    </div>
+    <div class="hero-tags">
+      <span class="h-tag">UI / UX</span>
+      <span class="h-tag">Frontend Dev</span>
+      <span class="h-tag">PWA</span>
+      <span class="h-tag">EdTech</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip" id="strip"></div>
+
+<!-- DISCIPLINES -->
+<section class="sect">
+  <div class="rv"><div class="sect-lbl">Disciplines</div>
+  <h2 class="sect-h">Three things I do<br><em>exceptionally well.</em></h2></div>
+  <div class="do-grid rv d1">
+    <div class="do-card">
+      <div class="do-n">01</div>
+      <div class="do-t">Product Design</div>
+      <div class="do-d">End-to-end product thinking — from research and wireframes to polished, accessible UI. I design for clarity, usability, and the kind of delight that keeps people coming back.</div>
+      <div class="do-tags"><span class="d-tag">Figma</span><span class="d-tag">UX Research</span><span class="d-tag">Prototyping</span><span class="d-tag">Systems</span></div>
+    </div>
+    <div class="do-card">
+      <div class="do-n">02</div>
+      <div class="do-t">Frontend Development</div>
+      <div class="do-d">I write clean, performant code and ship real products. Comfortable across the full frontend stack — from vanilla JS to Firebase backends and installable PWAs.</div>
+      <div class="do-tags"><span class="d-tag">JavaScript</span><span class="d-tag">HTML / CSS</span><span class="d-tag">Firebase</span><span class="d-tag">PWA</span><span class="d-tag">Python</span></div>
+    </div>
+    <div class="do-card">
+      <div class="do-n">03</div>
+      <div class="do-t">Creative Technology</div>
+      <div class="do-d">Brand identity, motion, digital campaigns — I bridge design and tech for musicians, businesses, and NGOs. 5 Nigerian brands, and counting.</div>
+      <div class="do-tags"><span class="d-tag">Branding</span><span class="d-tag">Motion</span><span class="d-tag">Strategy</span><span class="d-tag">Web</span></div>
+    </div>
+  </div>
+  <div class="stats-row rv d2">
+    <div class="st-cell"><div class="st-n"><span class="cnt" data-t="3">0</span><sup>+</sup></div><div class="st-l">Years experience</div></div>
+    <div class="st-cell"><div class="st-n"><span class="cnt" data-t="12">0</span><sup>+</sup></div><div class="st-l">Products shipped</div></div>
+    <div class="st-cell"><div class="st-n"><span class="cnt" data-t="5">0</span></div><div class="st-l">Nigerian brands</div></div>
+    <div class="st-cell"><div class="st-n"><span class="cnt" data-t="500">0</span><sup>+</sup></div><div class="st-l">Students taught</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sect sect-border" id="work">
+  <div class="rv"><div class="sect-lbl">Selected Work</div>
+  <h2 class="sect-h">Products I've designed<br><em>and shipped.</em></h2></div>
+
+  <!-- Featured row 1 -->
+  <div class="feat-row rv d1">
+    <a href="https://scath-ie.vercel.app" target="_blank" rel="noopener noreferrer" class="pc pc-lg">
+      <div class="pc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      <div class="pc-glow" style="background:radial-gradient(circle at bottom right,rgba(26,68,194,.07),transparent 65%);"></div>
+      <div class="pc-in">
+        <span class="pc-badge b-bl"><i class="fas fa-cloud-rain"></i>&nbsp; Dublin PWA</span>
+        <div class="pc-ico">☂️</div>
+        <div class="pc-title">Scáth</div>
+        <div class="pc-desc">Dublin's weather app — designed for a city where rain isn't an event, it's a lifestyle. Offline-first PWA with honest forecasts, rain streak tracking, tide times, moon phase, and an AI weather voice tuned for Dublin. <em>Scáth</em> is Irish for shelter, shadow, umbrella.</div>
+        <div class="pc-tags"><span class="c-tag">PWA</span><span class="c-tag">UI Design</span><span class="c-tag">OpenRouter AI</span><span class="c-tag">Firebase</span><span class="c-tag">Dublin</span></div>
+        <span class="pc-link">View Scáth <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </a>
+    <a href="https://kiracycle.netlify.app" target="_blank" rel="noopener noreferrer" class="pc pc-lg">
+      <div class="pc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      <div class="pc-glow" style="background:radial-gradient(circle at bottom right,rgba(139,92,246,.06),transparent 65%);"></div>
+      <div class="pc-in">
+        <span class="pc-badge b-am">🌸&nbsp; Health App</span>
+        <div class="pc-ico">🌿</div>
+        <div class="pc-title">Kíra</div>
+        <div class="pc-desc">A cycle tracker designed for young African women — offline-first, zero data collection, with mood logging, smart cycle predictions, gamification, and a built-in SmartQA wellness engine. Full product design from zero.</div>
+        <div class="pc-tags"><span class="c-tag">PWA</span><span class="c-tag">Product Design</span><span class="c-tag">Offline-First</span><span class="c-tag">Health Tech</span></div>
+        <span class="pc-link">View Kíra <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Featured row 2 -->
+  <div class="feat-row rv d2" style="margin-bottom:48px;">
+    <a href="https://examora.com.ng" target="_blank" rel="noopener noreferrer" class="pc pc-md">
+      <div class="pc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      <div class="pc-glow" style="background:radial-gradient(circle at bottom right,rgba(22,163,74,.05),transparent 65%);"></div>
+      <div class="pc-in">
+        <span class="pc-badge b-gr">🎓&nbsp; EdTech Platform</span>
+        <div class="pc-ico">📚</div>
+        <div class="pc-title">Examora</div>
+        <div class="pc-desc">Nigeria's CBT exam prep platform — JAMB, WAEC, NECO, Post-UTME. Designed the full product UX including admin panel, AI question generator, and Firebase-powered auth flow.</div>
+        <div class="pc-tags"><span class="c-tag">Product Design</span><span class="c-tag">Firebase</span><span class="c-tag">EdTech</span><span class="c-tag">Nigeria</span></div>
+        <span class="pc-link">View Examora <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </a>
+    <a href="https://www.nexacorelabs.site" target="_blank" rel="noopener noreferrer" class="pc pc-md">
+      <div class="pc-arr"><i class="fas fa-arrow-up-right"></i></div>
+      <div class="pc-in">
+        <span class="pc-badge b-dk">⚡&nbsp; Studio Site</span>
+        <div class="pc-ico">🚀</div>
+        <div class="pc-title">NexaCore Labs</div>
+        <div class="pc-desc">Designed and built the flagship site for my cross-border digital studio — full brand identity, motion design, and product copy. Operates between Dublin and Lagos.</div>
+        <div class="pc-tags"><span class="c-tag">Branding</span><span class="c-tag">Web Design</span><span class="c-tag">Motion</span></div>
+        <span class="pc-link">Visit site <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Small grid -->
+  <div class="rv d3">
+    <div class="filter-bar">
+      <button class="f-btn on" onclick="filt('all',this)">All</button>
+      <button class="f-btn" onclick="filt('web',this)">Web</button>
+      <button class="f-btn" onclick="filt('tool',this)">Tools</button>
+      <button class="f-btn" onclick="filt('biz',this)">Business</button>
+    </div>
+    <div class="sm-grid" id="smGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sect sect-border" id="about">
+  <div class="rv"><div class="sect-lbl">About</div>
+  <h2 class="sect-h">Designed in Dublin.<br><em>Built for everywhere.</em></h2></div>
+  <div class="about-grid">
+    <div class="rv">
+      <p class="ab-p">I'm Ralph — a <strong>Product Designer &amp; Developer</strong> based in Dublin, Ireland. Irish-born with Nigerian roots, I grew up navigating two cultures, which makes me especially good at designing for diverse, real-world users who are often ignored by mainstream product teams.</p>
+      <p class="ab-p">Over the past 3 years I've shipped products across health, education, weather, and finance. From <strong>Scáth</strong> — a PWA built for Dublin's unpredictable skies — to <strong>Kíra</strong>, a privacy-first cycle tracker for young African women. I care about accessibility, performance, and the craft of building things people actually want to use.</p>
+      <p class="ab-p">Alongside product work, I teach coding at <strong>CODING4KIDSHUB</strong> and through Rotary Club volunteer programmes in Dublin — helping 500+ students discover how to build with technology. I've also partnered with <strong>5 Nigerian brands</strong> on identity, digital strategy, and web presence.</p>
+      <p class="ab-p">I'm currently looking for a <strong>Product Design</strong>, <strong>Frontend Development</strong>, or <strong>Creative Technology</strong> role — somewhere in Dublin or remote where I can do my best work and keep growing fast.</p>
+      <div class="about-btns">
+        <a href="https://drive.google.com/file/d/1mpIE8uQjirhidMBltNazEZpkF7An8Kvc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-dk" onclick="doConfetti()">Download CV <i class="fas fa-download"></i></a>
+        <button class="btn btn-ol" onclick="openModal()">Full experience <i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="sk-block">
+        <div class="sk-title">Design</div>
+        <div class="sk-pills">
+          <span class="sk"><i class="fas fa-pen-ruler"></i>Figma</span>
+          <span class="sk"><i class="fas fa-layer-group"></i>UI Design</span>
+          <span class="sk"><i class="fas fa-arrows-spin"></i>UX Research</span>
+          <span class="sk"><i class="fas fa-object-group"></i>Prototyping</span>
+          <span class="sk"><i class="fas fa-palette"></i>Brand Identity</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-title">Development</div>
+        <div class="sk-pills">
+          <span class="sk"><i class="fab fa-js"></i>JavaScript</span>
+          <span class="sk"><i class="fab fa-html5"></i>HTML5</span>
+          <span class="sk"><i class="fab fa-css3-alt"></i>CSS3</span>
+          <span class="sk"><i class="fab fa-python"></i>Python</span>
+          <span class="sk"><i class="fas fa-fire"></i>Firebase</span>
+          <span class="sk"><i class="fas fa-mobile-screen-button"></i>PWA</span>
+          <span class="sk"><i class="fab fa-wordpress"></i>WordPress</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-title">Experience</div>
+        <div>
+          <div class="exp-row"><div class="exp-top"><div class="exp-role">Product Designer &amp; Developer</div><div class="exp-yr">2022 — Present</div></div><div class="exp-co">NexaCore Labs · Dublin &amp; Lagos</div><div class="exp-bl">Designing and building digital products for clients across Ireland and West Africa.</div></div>
+          <div class="exp-row"><div class="exp-top"><div class="exp-role">Coding Instructor</div><div class="exp-yr">2023 — Present</div></div><div class="exp-co">CODING4KIDSHUB &amp; Rotary Club · Dublin</div><div class="exp-bl">Teaching HTML, Python, C#, and AI literacy to 500+ students.</div></div>
+          <div class="exp-row"><div class="exp-top"><div class="exp-role">Creative Technologist</div><div class="exp-yr">2022 — Present</div></div><div class="exp-co">5 Nigerian Brands · Remote</div><div class="exp-bl">Brand identity, artist campaigns, digital strategy, and web builds.</div></div>
+        </div>
+        <div class="certs"><span class="cert">Microsoft C#</span><span class="cert">Google Digital Marketing</span><span class="cert">Python Institute</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-bottom:72px;" id="contact">
+  <div class="cta-wrap rv">
+    <div class="cta-lbl">Let's Work Together</div>
+    <h2 class="cta-h">Got something<br><em>in mind?</em></h2>
+    <p class="cta-sub">Whether you're hiring, have a project, or just want to talk product — I'd love to hear from you.</p>
+    <div class="cta-btns">
+      <a href="mailto:ralphlawal2003@gmail.com" class="btn btn-wh">Send an email <i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/2348114691172" target="_blank" rel="noopener noreferrer" class="btn btn-gw"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/ralphlawal" target="_blank" rel="noopener noreferrer" class="soc"><i class="fab fa-github"></i></a>
+      <a href="https://x.com/RalphLawal_" target="_blank" rel="noopener noreferrer" class="soc"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://instagram.com/ralph.lawal" target="_blank" rel="noopener noreferrer" class="soc"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/2348114691172" target="_blank" rel="noopener noreferrer" class="soc"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://linkedin.com/in/ralph-lawal" target="_blank" rel="noopener noreferrer" class="soc"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="f-copy">© 2026 <strong>Ralph Babatunde Lawal</strong> · Dublin, Ireland</p>
+  <p class="f-fun" id="funTxt">Pixel-perfect or nothing 🎨</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="bgClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <h2 style="font-family:'Fraunces',serif;font-size:2.1rem;font-weight:400;margin-bottom:4px;letter-spacing:-.8px;">About Ralph</h2>
+    <p style="color:var(--muted);font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin-bottom:26px;">Product Designer &amp; Developer · Dublin, Ireland</p>
+    <p style="font-size:.93rem;color:var(--ink2);line-height:1.85;margin-bottom:15px;">I'm a Product Designer and Developer based in Dublin. Irish-born with Nigerian roots, I've spent the past 3 years building digital products across health, education, weather, and creative technology — always starting from real user needs.</p>
+    <p style="font-size:.93rem;color:var(--ink2);line-height:1.85;margin-bottom:32px;">My work spans both Ireland and West Africa. I built <strong>Scáth</strong> for Dublin's rainy commuters, <strong>Kíra</strong> for young women who deserve private health tools, and <strong>Examora</strong> for Nigerian students facing high-stakes exams. Each project taught me something different about designing for context.</p>
+    <h3 style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:12px;">Experience</h3>
+    <div class="exp-row"><div class="exp-top"><div class="exp-role">Product Designer &amp; Developer</div><div class="exp-yr">2022—Now</div></div><div class="exp-co">NexaCore Labs · Dublin &amp; Lagos</div><div class="exp-bl">End-to-end design and development of web products and PWAs for clients across Ireland, the UK, and West Africa.</div></div>
+    <div class="exp-row"><div class="exp-top"><div class="exp-role">Coding Instructor</div><div class="exp-yr">2023—Now</div></div><div class="exp-co">CODING4KIDSHUB &amp; Rotary Club · Dublin</div><div class="exp-bl">Designing curriculum and teaching HTML, Python, C# and AI literacy. 500+ students mentored across Dublin programmes.</div></div>
+    <div class="exp-row"><div class="exp-top"><div class="exp-role">Creative Technologist</div><div class="exp-yr">2022—Now</div></div><div class="exp-co">5 Nigerian Brands · Remote</div><div class="exp-bl">Brand identity, Afrobeats artist campaigns, digital strategy, and web builds for Nigerian businesses and music artists.</div></div>
+    <h3 style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:24px 0 12px;">Certifications</h3>
+    <div class="certs"><span class="cert">Microsoft C#</span><span class="cert">Google Digital Marketing</span><span class="cert">Python Institute</span></div>
+  </div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* NAV */
+const topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>{
+  document.getElementById('navEl').classList.toggle('scrolled',scrollY>40);
+  topBtn.classList.toggle('show',scrollY>400);
+});
+function toggleNav(){const n=document.getElementById('mobNav');n.classList.toggle('open');document.getElementById('togI').className=n.classList.contains('open')?'fas fa-times':'fas fa-bars';}
+function closeNav(){document.getElementById('mobNav').classList.remove('open');document.getElementById('togI').className='fas fa-bars';}
+
+/* STRIP */
+const stk=[{i:'fab fa-js',n:'JavaScript',c:'#F59E0B'},{i:'fab fa-html5',n:'HTML5',c:'#EF4444'},{i:'fab fa-css3-alt',n:'CSS3',c:'#3B82F6'},{i:'fab fa-python',n:'Python',c:'#10B981'},{i:'fab fa-microsoft',n:'C#',c:'#8B5CF6'},{i:'fas fa-fire',n:'Firebase',c:'#F59E0B'},{i:'fas fa-mobile-screen-button',n:'PWA',c:'#1A44C2'},{i:'fas fa-pen-ruler',n:'Figma',c:'#EC4899'},{i:'fas fa-magnifying-glass-chart',n:'SEO',c:'#10B981'},{i:'fas fa-graduation-cap',n:'EdTech',c:'#8B5CF6'},{i:'fas fa-palette',n:'Brand Design',c:'#EF4444'},{i:'fab fa-wordpress',n:'WordPress',c:'#3B82F6'}];
+const stripEl=document.getElementById('strip');
+const track=document.createElement('div');track.className='strip-track';
+track.innerHTML=[...stk,...stk].map(t=>`<div class="s-item"><i class="${t.i}" style="color:${t.c}"></i>${t.n}</div>`).join('');
+stripEl.appendChild(track);
+
+/* PROJECTS */
+const projs=[
+  {t:'Nur Futura Marketing',d:'Full-service marketing & music distro agency — brand strategy, artist development, and global PR.',cat:'biz',tags:['Marketing','Music'],i:'fas fa-bullhorn',url:'https://nurfuturamarketing.com.ng'},
+  {t:'Sky-Light Model Schools',d:'K–College school website with parent portal, results checking, and admissions flow.',cat:'biz',tags:['Education','Web'],i:'fas fa-school',url:'https://skylightmodelschools.com.ng'},
+  {t:'WOLACH Foundation',d:'Welfare foundation offering inclusive education, physiotherapy, and vocational training for persons with disabilities.',cat:'biz',tags:['NGO','Welfare'],i:'fas fa-hands-holding-child',url:'https://wolach.com.ng'},
+  {t:'Gradient Generator',d:'Design tool to create and export beautiful CSS gradients instantly.',cat:'tool',tags:['Design','Tool'],i:'fas fa-palette',url:'https://nexgradient.netlify.app'},
+  {t:'QR & Barcode Gen',d:'Responsive QR code generation with instant one-click download.',cat:'tool',tags:['Utility'],i:'fas fa-qrcode',url:'https://nexagenn.netlify.app'},
+  {t:'Pomochii',d:'Pomodoro focus timer to protect and track deep work sessions.',cat:'tool',tags:['Productivity'],i:'fas fa-clock',url:'https://pomochii.netlify.app'},
+  {t:'Simple Invoice',d:'Minimal invoice generator for freelancers and solo operators.',cat:'tool',tags:['Finance'],i:'fas fa-file-invoice-dollar',url:'https://nexinvoice.netlify.app'},
+  {t:'Fees Calculator',d:'Accurate payment gateway fee calculator across multiple processors.',cat:'tool',tags:['Finance'],i:'fas fa-calculator',url:'https://nexafeescalculator.netlify.app'},
+  {t:'Currency Converter',d:'Real-time exchange rates and multi-currency conversion.',cat:'tool',tags:['Finance'],i:'fas fa-money-bill-transfer',url:'https://nexacoregloball.netlify.app'},
+  {t:'Finetouch Maintenance',d:'Contracting company site with service listings and enquiry forms.',cat:'web',tags:['Business','Web'],i:'fas fa-wrench',url:'https://finetouchmaintainance.netlify.app'},
+  {t:'6th Ave Construction',d:'Roofing & exterior services site with quote request workflow.',cat:'biz',tags:['Construction'],i:'fas fa-hard-hat',url:'https://6thavenueconstruction.netlify.app'},
+  {t:'In the Dog House',d:'Pet boarding site with gallery, services and booking information.',cat:'web',tags:['Pets','Web'],i:'fas fa-dog',url:'https://inthedoghouse.netlify.app'},
+];
+
+const smGrid=document.getElementById('smGrid');
+function render(f){
+  const list=f==='all'?projs:projs.filter(p=>p.cat===f);
+  smGrid.innerHTML=list.map(p=>`<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="sc" onmousemove="tilt(event,this)" onmouseleave="untilt(this)"><div class="sc-ico"><i class="${p.i}"></i></div><div class="sc-ext"><i class="fas fa-arrow-up-right-from-square"></i></div><h4>${p.t}</h4><p>${p.d}</p><div class="pc-tags">${p.tags.map(t=>`<span class="c-tag">${t}</span>`).join('')}</div></a>`).join('');
+}
+function filt(cat,btn){document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render(cat);}
+render('all');
+
+/* TILT */
+function tilt(e,el){const r=el.getBoundingClientRect();const x=((e.clientX-r.left)/r.width-.5)*10;const y=((e.clientY-r.top)/r.height-.5)*10;el.style.transform=`perspective(900px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-3px)`;}
+function untilt(el){el.style.transform='';}
+
+/* COUNTERS */
+function runCnt(){document.querySelectorAll('.cnt').forEach(el=>{const t=+el.dataset.t;let n=0;const iv=setInterval(()=>{n+=t/48;if(n>=t){el.textContent=t;clearInterval(iv);}else el.textContent=Math.floor(n);},26);});}
+new IntersectionObserver(([e])=>{if(e.isIntersecting)runCnt();},{threshold:.35}).observe(document.querySelector('.stats-row'));
+
+/* REVEAL */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.06,rootMargin:'0px 0px -16px 0px'});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+/* FUN */
+const funs=['Pixel-perfect or nothing 🎨','Designed in Dublin ☘️','Shipping ideas since 2022 🚀','Ctrl + S is a lifestyle 💾','Built for real users 🌍','Coffee-fuelled, cursor-driven ☕'];
+let fi=0;const funEl=document.getElementById('funTxt');
+setInterval(()=>{fi=(fi+1)%funs.length;funEl.style.opacity=0;setTimeout(()=>{funEl.textContent=funs[fi];funEl.style.opacity=1;},360);},4000);
+
+/* CONFETTI */
+function doConfetti(){confetti({particleCount:120,spread:68,origin:{y:.6},colors:['#1A44C2','#111010','#F6F3EE','#16A34A']});}
+
+/* MODAL */
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function bgClick(e){if(e.target===document.getElementById('modal'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
